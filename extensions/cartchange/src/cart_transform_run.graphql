@@ -1,0 +1,30 @@
+query CartTransformRunInput {
+  presentmentCurrencyRate
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+            bundledComponentData: metafield(namespace: "bundles-price-per-component", key: "function-configuration") {
+              type
+              value
+            }
+          
+          }
+        }
+      }
+       attribute(key :"_EngravingText") {
+        key
+        value
+      }
+      
+    }
+  }
+}
